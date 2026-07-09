@@ -60,7 +60,8 @@ useEffect(() => {
       <Routes>
         <Route path="/" element={<Home books={books} setBooks={setBooks} trackViews={trackViews}  darkMode={darkMode}
       setDarkMode={setDarkMode}/>} />
-        <Route path="/book/:id" element={<BookDetails books={books} />} />
+      //تمرير الdarkmode لصفحة التفاصيل الكتاب لتطبيق الوضع الليلي هناك أيضًا
+        <Route path="/book/:id" element={<BookDetails books={books} darkMode={darkMode} />} />
       </Routes>
     </Router>
   );

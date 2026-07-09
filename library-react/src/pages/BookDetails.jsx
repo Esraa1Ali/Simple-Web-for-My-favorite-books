@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 
-export default function BookDetails({ books }) {
+export default function BookDetails({ books, darkMode }) {
   // useParams تلتقط رقم الـ id المكتوب في رابط الصفحة الحالي
   const { id } = useParams(); 
   
@@ -14,7 +14,7 @@ export default function BookDetails({ books }) {
   }
 
   return (
-    <div style={{ maxWidth: '800px', margin: '50px auto', padding: '20px', background: 'white', display: 'flex', gap: '30px', borderRadius: '8px', boxShadow: '0 4px 10px rgba(0,0,0,0.1)', direction: 'rtl' }}>
+    <div className={darkMode ? "dark-theme" : "light-theme"} style={{ maxWidth: '800px', margin: '50px auto', padding: '20px', background: 'white', display: 'flex', gap: '30px', borderRadius: '8px', boxShadow: '0 4px 10px rgba(0,0,0,0.1)', direction: 'rtl' }}>
       {/* عرض صورة الكتاب */}
       <img src={book.image} alt={book.title} style={{ width: '250px', height: '380px', objectFit: 'cover', borderRadius: '5px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }} />
       
