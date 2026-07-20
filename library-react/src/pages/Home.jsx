@@ -37,13 +37,19 @@ export default function Home({ books, setBooks, trackViews, darkMode,setDarkMode
 
       {/* قسم عرض الكتب */}
       <div className="books">
-        {books.map((book) => (
-          <div className="book-item" key={book.id}>
-            <Link to={`/book/${book.id}`} onClick={() => trackViews(book.id)}>
-              <img src={book.image} alt={book.title} />
+        {books.map((book, index) => (
+          <div className="book-card" key={book.id}>
+            <Link to={`/book/${book.id}`} onClick={() => trackViews(book.id)} className="card-link">
+        <div className="book-cover-wrapper">
+              <img src={book.image} alt={book.title} className="main-cover"/>
+            </div>
+                      <div className="stars">★★★★★</div>
+
             </Link>
-            {/* 2. تغيير اسم الزر من Remove إلى Delete ليوحي بحذف مراجعة كتاب */}
-            <button onClick={() => removeBook(book.id)} style={{ backgroundColor: '#dc3545' }}>Delete</button>
+            {/* 2.  بحذف  كتاب */}
+            <button className="delete-btn" onClick={() => removeBook(book.id)}>
+              Delete
+            </button>
           </div>
         ))}
       </div>

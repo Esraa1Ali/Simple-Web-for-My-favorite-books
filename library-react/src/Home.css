@@ -3,10 +3,10 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', sans-serif;
   margin: 0;
   text-align: right;
-  background-color: #fafafa;
+  background-color:#f5ebe0;
 }
 
 .header {
@@ -33,49 +33,80 @@ body {
 }
 
 .books {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+display: grid; /*يتولى تنظيم الاتجاهات والتوزيع تلقائياً*/
+grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
   padding: 40px 20px;
-  justify-content: center;
 }
 
-.book-item {
+.book-card {
+ background-color: rgba(255, 255, 255, 0.4); 
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 28px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 360px; /* 💡 زدنا الطول هنا إلى 360px ليتسع للزر بالأسفل بكل أريحية */
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* تأثير الطفو عند تمرير الماوس فوق الكارت */
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(95, 77, 53, 0.15);
+}
+
+/* الرابط الداخلي ليمتد على كامل الكارت */
+.card-link {
+  text-decoration: none;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #fff;
-  padding: 10px;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 
-.book-item img {
-  width: 100px;
-  height: 100px;
-  object-fit: cover;
-  border-radius: 4px;
+/* النجوم في الأعلى */
+.stars {
+  color: #5f4d35;
+  opacity: 0.6;  
+  opacity: 0.6;
+  font-size: 0.9rem;
+  margin-top: 10px;    /* مسافة ناعمة تفصلها عن الكتاب في الأعلى */
+  margin-bottom: 5px           /* جعلناها باهتة بنسبة 40% لتكون ناعمة وغير مزعجة */
+}
+
+.main-cover {
+  width: 140px;
+  height: 200px;
+  object-fit: cover;        /* لكي لا تتشوه أبعاد الصورة الفنية */
+  border-radius: 12px;       /* حواف دائرية ناعمة للغلاف نفسه */
+  filter: drop-shadow(0 8px 16px rgba(95, 77, 53, 0.2));
+}
+
+.delete-btn {
+  background-color: rgba(220, 53, 69, 0.15); /* أحمر شفاف ناعم يتماشى مع زجاج الكرت */
+  color: #dc3545; /* لون النص أحمر */
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  padding: 6px 20px;
+  border-radius: 20px; /* حواف بيضاوية دائرية أنيقة */
   cursor: pointer;
-  transition: transform 0.2s;
+  font-size: 0.8rem;
+  transition: all 0.2s ease;
+  margin-top: auto; /* 💡 هذه تدفع الزر ليستقر دائماً في القاع بشكل مرتب */
+  width: 80%; /* لكي يكون عرضه متناسقاً وجميلاً بمنتصف الكارت */
+  text-align: center;
 }
 
-.book-item img:hover {
-  transform: scale(1.03);
-}
-
-.book-item button {
-  margin-top: 10px;
-  background-color: #ff4d4d;
-  color: white;
-  border: none;
-  padding: 6px 15px;
-  cursor: pointer;
-  border-radius: 4px;
-  font-weight: bold;
-}
-
-.book-item button:hover {
-  background-color: #cc0000;
+/* تأثير خفيف عند تمرير الماوس فوق الزر نفسه */
+.delete-btn:hover {
+  background-color: #dc3545; /* يتحول لأحمر صريح */
+  color: white; /* ويتحول النص للأبيض */
 }
 
 .add-book-form {
@@ -158,3 +189,4 @@ body {
   color: white;
   border: 1px solid #555;
 }
+
